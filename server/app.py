@@ -27,7 +27,14 @@ def get_earthquake_by_id(id):
     if not response: 
         return make_response({"message" : f"Earthquake {id} not found"}, 404)
     
-    return make_response(response, 200)
+    body = {
+        "id" : response.id,
+        "location" : response.location,
+        "magnitude" : response.magnitude,
+        "year" : response.year
+    }
+
+    return make_response(body, 200)
 
 if __name__ == '__main__':
     app.run(port=5555, debug=True)

@@ -45,7 +45,7 @@ def get_magnitudes(magnitude):
 
     response = {
         "count" : count,
-        "quakes": []
+        "quakes": quakes
     }
 
     if not magnitude:

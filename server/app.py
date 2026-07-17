@@ -3,7 +3,6 @@
 
 from flask import Flask, make_response
 from flask_migrate import Migrate
-
 from models import db, Earthquake
 
 app = Flask(__name__)
@@ -21,7 +20,14 @@ def index():
     return make_response(body, 200)
 
 # Add views here
+@app.route('/earthquake/<int:id>', methods=['GET'])
+def get_earthquake_by_id(id):
+    response = Earthquake.query.filter(Earthquake.id == id).first()
 
+    if not response: 
+        return make_response({"message" : f"Earthquake {id} not found"}, 404)
+    
+    return make_response(response, 200)
 
 if __name__ == '__main__':
     app.run(port=5555, debug=True)

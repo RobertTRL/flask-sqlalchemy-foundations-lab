@@ -20,18 +20,18 @@ def index():
     return make_response(body, 200)
 
 # Add views here
-@app.route('/earthquake/<int:id>', methods=['GET'])
+@app.route('/earthquakes/<int:id>', methods=['GET'])
 def get_earthquake_by_id(id):
     earthquake_item = Earthquake.query.filter(Earthquake.id == id).first()
 
     if not earthquake_item: 
-        return make_response({"message" : f"Earthquake {id} not found"}, 404)
+        return make_response({"message" : f"Earthquake {id} not found."}, 404)
     
     body = {
-        "id" : earthquake_item["id"],
-        "location" : earthquake_item["location"],
-        "magnitude" : earthquake_item["magnitude"],
-        "year" : earthquake_item["year"]
+        "id" : earthquake_item.id,
+        "location" : earthquake_item.location,
+        "magnitude" : earthquake_item.magnitude,
+        "year" : earthquake_item.year
     }
 
     return make_response(body, 200)

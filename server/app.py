@@ -36,5 +36,32 @@ def get_earthquake_by_id(id):
 
     return make_response(body, 200)
 
+@app.route('/earthquakes/magnitude/<float:magnitude>', methods=['GET'])
+def get_magnitudes(magnitude):
+    magnitudes = Earthquake.query.filter_by(Earthquake.magnitude >= magnitude).all()
+
+    count = 0
+    quakes = []
+
+    response = {
+        "count" : count,
+        "quakes": []
+    }
+
+    if not magnitude:
+        return make_response(response, 200)
+    
+    for item in magnitudes:
+        count += 1
+        body = {
+            "id" : item.id,
+            "location" : item.location,
+            "magnitude" : item.magnitude,
+            "year" : item.year
+        }
+        quakes.append(body)
+
+    return make_response(response, 200)
+
 if __name__ == '__main__':
     app.run(port=5555, debug=True)
